@@ -1,112 +1,110 @@
-# Computer Vision Lab
+# Computer Vision — Learning Journey
 
-> Learning computer vision from first principles — classical image processing → features → deep learning — with Python, NumPy, and OpenCV.
+> A notebook-first path from pixels to deep learning. One concept per notebook:
+> the theory, the code, the figure, the traps, and the exercises.
 
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
-[![OpenCV 5](https://img.shields.io/badge/OpenCV-5.x-green.svg)](https://opencv.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+This is a **personal learning repository**, not a portfolio. There are no
+badges, no CI pipeline, and no polished `main.py` hiding the learning. The
+notebooks are the record. If a cell cannot be explained, the lesson is not
+finished.
 
-This is my public learning lab. Every lesson has a short write-up, a notebook
-for exploration, a clean runnable script, and a test. The private learning
-journal lives in my Obsidian vault; this repository is the code.
+## Start here
 
-![Lesson 01 — image as a matrix](assets/lesson_01_overview.png)
+```bash
+uv sync
+uv run jupyter lab
+```
 
-## Progress
+Then open `00_orientation/00_environment.ipynb` and run it cell by cell.
 
-| Phase | Topic | Code | Status |
+## The journey
+
+| Stage | Folder | Notebooks | The question it answers |
 |---|---|---|---|
-| **0** | Setup and image as a matrix | `lessons/00_setup`, `lessons/01_image_as_matrix` | ✅ |
-| **1** | Fundamentals: colour, point operations, histograms | `lessons/02`–`04` | 🚧 |
-| **2** | Filtering and edges | `lessons/05`–`06` | ⬜ |
-| **3** | Geometry, segmentation, features | `lessons/07`–`09` | ⬜ |
-| **4** | Motion and video | `lessons/10` | ⬜ |
-| **5** | Classical ML for vision | `lessons/11` | ⬜ |
-| **6** | Deep learning for vision | `lessons/12` | ⬜ |
+| 0 | `00_orientation` | 00 environment | Can I run the stack? |
+| 1 | `01_foundations` | 01 images · 02 colour · 03 point ops · 04 histograms | How is an image represented and changed pixel by pixel? |
+| 2 | `02_filtering` | 05 convolution · 06 edges | How do neighbours reveal structure? |
+| 3 | `03_geometry` | 07 transforms | How do I move pixels without lying? |
+| 4 | `04_segmentation` | 08 segmentation & morphology | How do pixels become regions? |
+| 5 | `05_features` | 09 features & matching | What makes a point recognisable? |
+| 6 | `06_motion` | 10 video | How do I use time? |
+| 7 | `07_ml_vision` | 11 classical ML | How do I classify features honestly? |
+| 8 | `08_deep_learning` | 12 CNNs | What changes when features are learned? |
+
+Later notebooks are the path ahead; each phase has a `README.md` with its
+checkpoint and sources.
+
+## How a lesson works
+
+Every notebook follows the same shape:
+
+1. **Why this matters** and the source (course lecture, book section).
+2. **The idea in plain language**, then the maths in LaTeX.
+3. **Runnable code**, usually implemented by hand before calling OpenCV.
+4. **A figure** that makes the idea visible.
+5. **Traps** — the mistakes that cost hours.
+6. **Exercises** with collapsible solution sketches.
+7. **Before you move on** — a checklist phrased as “I can …”.
+
+`cvlab/` holds only helpers that several notebooks reuse. The first
+implementation always lives in the notebook, where it can be read and broken.
+
+## Study loop
+
+1. Read the notebook without running it.
+2. Predict each cell's output.
+3. Run cell by cell; stop at every surprise.
+4. Break it: change a parameter, delete a line, explain the result.
+5. Close the notebook and re-implement the key function from memory.
+6. Write the session note in Obsidian: what you can explain, the evidence,
+   what is still fuzzy.
 
 ## Repository map
 
 ```text
 computer_vision/
-├── src/cvlab/                 # reusable helpers, built lesson by lesson
-│   ├── io.py                  # load/save, BGR↔RGB, dtype/range
-│   ├── color.py               # grayscale methods
-│   ├── filters.py             # convolution, box/Gaussian kernels
-│   ├── edges.py               # Sobel and normalisation
-│   ├── metrics.py             # MSE, PSNR, SSIM
-│   └── viz.py                 # matplotlib grids
-├── lessons/
-│   ├── 00_setup/
-│   └── 01_image_as_matrix/    # README.md + lesson.ipynb + main.py
-├── projects/                  # capstones
+├── 00_orientation/          # environment + how to study
+├── 01_foundations/          # images, colour, point operations, histograms
+├── 02_filtering/            # convolution, edges
+├── 03_geometry/             # interpolation, affine, homography
+├── 04_segmentation/         # thresholding, morphology, contours
+├── 05_features/             # Harris, ORB/SIFT, matching, HOG
+├── 06_motion/               # frame differencing, background, optical flow
+├── 07_ml_vision/            # HOG + classifiers, PCA/eigenfaces
+├── 08_deep_learning/        # CNNs, augmentation, transfer learning
+├── projects/                # capstones, after the relevant phase
+├── cvlab/                   # small reusable helpers
 ├── data/
-│   ├── samples/               # tiny committed images
-│   └── raw/                   # downloaded datasets (gitignored)
-├── outputs/                   # generated figures (gitignored)
-├── assets/                    # images used in the READMEs
-├── tests/
-├── scripts/
-├── AGENTS.md
-└── pyproject.toml
+│   ├── samples/             # tiny committed images
+│   └── raw/                 # datasets and videos (gitignored)
+├── pyproject.toml
+├── AGENTS.md                # mentor/repo contract
+└── README.md
 ```
 
-## Setup
+## Environment
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
-
-```bash
-git clone https://github.com/asaerxd6767/computer_vision.git
-cd computer_vision
-uv sync
-uv run python lessons/00_setup/check_env.py
-```
-
-## Run a lesson
-
-```bash
-uv run python lessons/01_image_as_matrix/main.py
-uv run jupyter lab --no-browser
-```
-
-The notebook is for exploration; `main.py` is the clean, repeatable version.
-
-## Learning path
-
-| Phase | Weeks | Focus | Source bridge |
-|---|---|---|---|
-| 0 | 0–1 | environment, NumPy images, I/O | MATLAB → Python |
-| 1 | 1–3 | colour spaces, grayscale, point ops, histograms | Image Processing Lec 01–08 |
-| 2 | 3–5 | convolution, smoothing, sharpening, Sobel/Canny | course gap + Szeliski ch. 3 |
-| 3 | 5–8 | interpolation, warping, morphology, contours, features | course gap + Szeliski ch. 4–7 |
-| 4 | 8–9 | frame differencing, background subtraction, optical flow | Image Processing Lec 09 |
-| 5 | 9–11 | PCA/eigenfaces, kNN/SVM on features, evaluation | ML / Data Mining |
-| 6 | 11–14 | CNNs, augmentation, transfer learning, detection | Deep Learning course |
-
-## Projects
-
-| Project | Skills | Status |
-|---|---|---|
-| Document scanner | edges → contours → perspective transform → threshold | planned |
-| Motion counter | background subtraction, tracking | planned |
-| Face recognition | classical features → embeddings | planned |
-
-## Setup notes
-
+- Python 3.12, dependencies managed with [uv](https://docs.astral.sh/uv/).
 - OpenCV is installed **headless** because the lab runs in WSL without a
-  display. Use `cvlab.viz` / matplotlib, not `cv2.imshow`.
-- Webcam lessons use a sample video file. Real-time windows are easier on
-  Windows Python.
-- Sample images are committed in `data/samples/` so every lesson is
-  reproducible. Large datasets go in `data/raw/`, which is gitignored.
+  display. Use Matplotlib (`cvlab.viz`) instead of `cv2.imshow`.
+- Notebooks find the repository root by walking up to `pyproject.toml`, so
+  Jupyter can be started from the root or from a phase folder.
+- Webcam/video lessons work better on Windows Python; in WSL, use a clip in
+  `data/raw/`.
 
-## Credits
+## Sources
 
-- Richard Szeliski, *Computer Vision: Algorithms and Applications*, 2nd ed.
-  (free PDF at [szeliski.org/Book](https://szeliski.org/Book/)).
-- *Computer Vision: Foundations and Applications*, Stanford course reader by
-  Ranjay Krishna.
-- Sample images from [scikit-image](https://scikit-image.org/) (NASA astronaut,
-  public domain; coins).
+- Image Processing course, Lec 01–09 (the MATLAB foundation).
+- Machine Learning course, Lec 01–07.
+- *Computer Vision: Foundations and Applications*, Stanford reader by Ranjay
+  Krishna.
+- Szeliski, *Computer Vision: Algorithms and Applications*, 2nd ed. — free PDF
+  at [szeliski.org/Book](https://szeliski.org/Book/).
+- *Learning OpenCV 5 Computer Vision with Python* — the OpenCV lab manual.
+- Solem, *Programming Computer Vision with Python* — from-scratch algorithms.
+
+Sample images come from [scikit-image](https://scikit-image.org/) (NASA
+astronaut, public domain; coins).
 
 ## License
 

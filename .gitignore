@@ -225,6 +225,7 @@ __marimo__/
 # Computer Vision Lab
 outputs/
 data/raw/
+.ipynb_checkpoints/
 *.mp4
 *.avi
 *.mov

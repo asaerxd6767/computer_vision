@@ -1,17 +1,11 @@
 # Sample images
 
-These small images are committed so every lesson is reproducible without a
-download step.
+Small images committed so every notebook is reproducible without a download.
 
 | File | What it is | Source / licence |
 |---|---|---|
-| `astronaut.png` | Colour portrait used for channels and colour spaces | NASA, public domain (via scikit-image) |
-| `coins.png` | Grayscale coins used for filtering and histograms | scikit-image sample data |
+| `astronaut.png` | Colour portrait used for channels, colour spaces, and grayscale | NASA, public domain (via scikit-image) |
+| `coins.png` | Grayscale coins used for filtering, histograms, and segmentation | scikit-image sample data |
 
-Regenerate them with:
-
-```bash
-uv run python scripts/make_samples.py
-```
-
-Larger datasets belong in `data/raw/`, which is gitignored.
+These are deliberately small. Larger datasets, videos, and model weights belong
+in `data/raw/`, which is gitignored.
