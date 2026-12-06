@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Computer Vision Lab
+outputs/
+data/raw/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.onnx
+*.pt
+*.pth
+*.h5
+*.tflite
+.DS_Store
+Thumbs.db
